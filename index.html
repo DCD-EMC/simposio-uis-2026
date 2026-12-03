@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simposio UIS 2026 · Feria Científica</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/800.css">
+<style>
+  :root{
+    --azul:#1d33b5;
+    --azul-2:#2f55e0;
+    --azul-osc:#14227a;
+    --tinta:#1a2350;
+    --gris:#5b6488;
+    --linea:#e3e7f5;
+    --fondo:#f3f5fc;
+    --blanco:#ffffff;
+    --ambar:#f2a516;
+    --radio:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--tinta);background:var(--fondo);font-size:16px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .proto{
+    background:#fff6dc;color:#7a5600;font-size:12.5px;text-align:center;
+    padding:6px 12px;border-bottom:1px solid #f0dca0;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* ---------- Encabezado ---------- */
+  header.hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(160deg,var(--azul-2) 0%,var(--azul) 45%,var(--azul-osc) 100%);
+    padding:30px 0 34px;
+  }
+  .hero .dots{
+    position:absolute;right:-10px;top:24px;width:210px;height:180px;opacity:.35;
+    background-image:radial-gradient(#fff 2.6px,transparent 3px);
+    background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(225deg,#000 30%,transparent 85%);
+            mask-image:linear-gradient(225deg,#000 30%,transparent 85%);
+  }
+  .pill{
+    display:inline-block;background:#fff;color:var(--azul);font-weight:800;
+    letter-spacing:.02em;padding:8px 20px;border-radius:999px;font-size:15px;
+  }
+  .hero h1{font-size:clamp(26px,6vw,40px);line-height:1.12;margin:16px 0 8px;font-weight:800}
+  .hero .lema{opacity:.92;font-weight:600;max-width:560px;margin:0 0 20px;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px}
+  .meta span{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:8px 12px;
+    font-size:14px;font-weight:600;
+  }
+  .meta svg{width:18px;height:18px;flex:none}
+
+  /* ---------- Navegación rápida ---------- */
+  nav.rapida{
+    position:sticky;top:0;z-index:5;background:rgba(243,245,252,.92);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+  }
+  nav.rapida .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.rapida a{
+    flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--azul);
+    background:#fff;border:1px solid var(--linea);padding:8px 14px;border-radius:999px;
+  }
+  nav.rapida a:hover{border-color:var(--azul)}
+
+  /* ---------- Secciones ---------- */
+  section{padding:26px 0 6px}
+  .sec-tit{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+  .sec-tit .num{
+    width:34px;height:34px;border-radius:50%;background:var(--azul);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;
+  }
+  .sec-tit h2{margin:0;font-size:21px;font-weight:800}
+  .card{
+    background:#fff;border:1px solid var(--linea);border-radius:var(--radio);
+    box-shadow:0 1px 2px rgba(20,34,122,.04),0 6px 20px rgba(20,34,122,.05);
+  }
+
+  /* Programa */
+  .programa{display:flex;align-items:center;gap:16px;padding:18px}
+  .programa .ico{
+    width:52px;height:52px;border-radius:14px;background:#eaefff;color:var(--azul);
+    display:grid;place-items:center;flex:none;
+  }
+  .programa .ico svg{width:28px;height:28px}
+  .programa h3{margin:0 0 2px;font-size:17px}
+  .programa p{margin:0;color:var(--gris);font-size:14px}
+  .programa .est{
+    margin-left:auto;flex:none;font-size:12.5px;font-weight:800;color:#8a5a00;
+    background:#fff3d6;border:1px solid #f6dc9d;padding:6px 12px;border-radius:999px;
+  }
+
+  /* Agenda */
+  details.agenda{margin-top:12px;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden}
+  details.agenda summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:15px;color:var(--azul);list-style:none}
+  details.agenda summary::-webkit-details-marker{display:none}
+  details.agenda summary::after{content:"▾";float:right;transition:transform .2s}
+  details.agenda:not([open]) summary::after{transform:rotate(-90deg)}
+  details.agenda ul{list-style:none;margin:0;padding:0 18px 8px}
+  details.agenda li{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--linea);font-size:14.5px}
+  details.agenda .h{font-weight:800;color:var(--azul);white-space:nowrap}
+  @media (max-width:520px){details.agenda li{grid-template-columns:1fr;gap:2px}}
+
+  /* Temario */
+  ol.temario{list-style:none;margin:0;padding:6px 0}
+  ol.temario li{
+    display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 18px;
+    border-top:1px solid var(--linea);
+  }
+  ol.temario li:first-child{border-top:0}
+  ol.temario .n{
+    width:30px;height:30px;border-radius:9px;background:var(--fondo);color:var(--azul);
+    font-weight:800;display:grid;place-items:center;font-size:14px;
+  }
+  .chip{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;
+    color:var(--azul);background:#eaefff;border-radius:6px;padding:2px 8px;margin-bottom:4px;
+  }
+  ol.temario .t{font-size:15px;font-weight:600}
+  ol.temario a.ver{
+    display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--azul);
+    text-decoration:none;
+  }
+  ol.temario a.ver:hover{text-decoration:underline}
+
+  /* Grilla UIS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .uis{
+    text-decoration:none;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .uis:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,34,122,.12)}
+  .uis .mini{
+    height:150px;background:#dfe5f7 center top/cover no-repeat;position:relative;
+    border-bottom:1px solid var(--linea);
+  }
+  .uis .mini.vacio{
+    display:grid;place-items:center;color:var(--gris);font-size:13px;font-weight:600;
+    background:repeating-linear-gradient(45deg,#eef1fa,#eef1fa 10px,#e6eaf6 10px,#e6eaf6 20px);
+  }
+  .uis .badge{
+    position:absolute;left:12px;bottom:-14px;background:var(--azul);color:#fff;
+    font-weight:800;font-size:13px;padding:6px 12px;border-radius:10px;
+    box-shadow:0 4px 10px rgba(20,34,122,.25);
+  }
+  .uis .cuerpo{padding:24px 16px 16px}
+  .uis h3{margin:0 0 6px;font-size:16px;line-height:1.3}
+  .uis .docs{font-size:13px;color:var(--gris);font-weight:600}
+  .uis .docs.pend{color:#8a5a00}
+
+  /* Panelistas */
+  .panel{padding:4px 18px}
+  .panel .p{padding:14px 0;border-top:1px solid var(--linea)}
+  .panel .p:first-child{border-top:0}
+  .panel .quien{font-weight:800;font-size:15px}
+  .panel .tema{color:var(--gris);font-size:14px;font-style:italic}
+
+  /* ---------- Vista UIS ---------- */
+  .volver{
+    display:inline-flex;align-items:center;gap:6px;margin:20px 0 4px;
+    font-weight:700;color:var(--azul);text-decoration:none;font-size:14.5px;
+  }
+  .uis-head{padding:6px 0 12px}
+  .uis-head .chip{font-size:13px;padding:4px 10px}
+  .uis-head h2{margin:6px 0 4px;font-size:clamp(22px,5vw,28px);font-weight:800;line-height:1.2}
+  .uis-head p{margin:0;color:var(--gris);font-size:14.5px}
+  .doc{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:16px;margin-bottom:14px}
+  .doc .th{
+    display:block;width:132px;height:170px;border-radius:10px;background:#dfe5f7 center top/cover no-repeat;
+    border:1px solid var(--linea);
+  }
+  .doc .tipo{font-size:12px;font-weight:800;color:var(--gris);letter-spacing:.04em;text-transform:uppercase}
+  .doc h3{margin:4px 0 6px;font-size:16.5px;line-height:1.3}
+  .doc .det{font-size:13px;color:var(--gris);margin-bottom:12px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;border-radius:12px;padding:11px 16px;
+    font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;border:0;font-family:inherit;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn.pri{background:var(--azul);color:#fff}
+  .btn.pri:hover{background:var(--azul-osc)}
+  .btn.sec{background:#eaefff;color:var(--azul)}
+  .btn.sec:hover{background:#dce4ff}
+  .aviso{
+    padding:22px;text-align:center;color:var(--gris);font-weight:600;
+    border:2px dashed #cfd6ee;border-radius:var(--radio);background:#fafbff;
+  }
+  .otras{margin:22px 0 4px;font-size:14px;font-weight:800;color:var(--gris)}
+  .otras-l{display:flex;flex-wrap:wrap;gap:8px}
+  .otras-l a{
+    text-decoration:none;font-size:13.5px;font-weight:700;color:var(--azul);background:#fff;
+    border:1px solid var(--linea);border-radius:999px;padding:7px 12px;
+  }
+
+  /* ---------- Pie ---------- */
+  footer{margin-top:34px;background:#fff;border-top:1px solid var(--linea);padding:22px 0 30px}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  footer h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:var(--azul);font-weight:800}
+  footer p{margin:0;font-size:14px;color:var(--tinta);font-weight:600;line-height:1.55}
+  footer .nota{margin-top:18px;font-size:12.5px;color:var(--gris);font-weight:400}
+
+  /* ---------- Visor ---------- */
+  .visor{
+    position:fixed;inset:0;background:rgba(10,16,48,.88);z-index:20;display:none;
+    flex-direction:column;align-items:center;justify-content:center;padding:18px;
+  }
+  .visor.abierto{display:flex}
+  .visor img{max-width:min(100%,900px);max-height:78vh;border-radius:8px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .visor .cap{color:#fff;margin-top:12px;font-weight:600;font-size:14px;text-align:center;max-width:720px}
+  .visor .cap small{display:block;opacity:.7;font-weight:400;margin-top:4px}
+  .visor button.x{
+    position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;
+    background:#fff;color:var(--tinta);font-size:22px;font-weight:800;cursor:pointer;
+  }
+
+  @media (max-width:520px){
+    .doc{grid-template-columns:96px 1fr;gap:12px;padding:14px}
+    .doc .th{width:96px;height:124px}
+    .programa{flex-wrap:wrap}
+    .programa .est{margin-left:68px}
+    .btn{padding:10px 13px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+
+<div id="app"></div>
+
+
+<script>
+const IMG = {
+  hngg:"assets/miniaturas/hngg.jpg", cndtcg:"assets/miniaturas/cndtcg.jpg",
+  hsjd_fragil:"assets/miniaturas/hsjd_fragil.jpg", hsjd_oficio:"assets/miniaturas/hsjd_oficio.jpg",
+  cimca:"assets/miniaturas/cimca.jpg", hsvp:"assets/miniaturas/hsvp.jpg", hm:"assets/miniaturas/hm.jpg",
+  hnn:"assets/miniaturas/hnn.jpg", tec_pltid:"assets/miniaturas/tec_pltid.jpg", tec_bio:"assets/miniaturas/tec_bio.jpg"
+};
+
+/* =====================================================================
+   DATOS DEL SITIO — lo único que hay que editar para hacer cambios.
+   - Programa: cambiar null por "documentos/programa/programa_simposio_uis_2026.pdf"
+   - Póster nuevo: agregar una línea dentro de docs:[ ... ] de la UIS
+   ===================================================================== */
+const DATOS = {
+  programa: "documentos/programa/programa_simposio_uis_2026.pdf",
+  agenda: [
+    ["8:00 – 8:30 a.m.","Registro de participantes"],
+    ["8:30 – 8:45 a.m.","Bienvenida institucional y apertura oficial (MS, HCB, CENDEISSS)"],
+    ["8:45 – 9:45 a.m.","Módulo I — Presentación oral de pósteres científicos UIS (6 minutos por póster)"],
+    ["9:45 – 10:00 a.m.","Espacio para preguntas generales y transición"],
+    ["10:00 – 10:15 a.m.","Refrigerio y networking"],
+    ["10:15 – 10:35 a.m.","Feria científica (visita a pósteres) – Bloque A"],
+    ["10:35 – 10:55 a.m.","Feria científica (visita a pósteres) – Bloque B"],
+    ["10:55 – 11:55 a.m.","Módulo II — Ponencias invitadas especiales (Dr. Andrés Sánchez y Dr. Daniel Bustos)"],
+    ["12:00 – 12:05 p.m.","Fotografía oficial"],
+    ["12:00 – 12:45 p.m.","Almuerzo y networking"],
+    ["12:45 – 1:45 p.m.","Espacio para networking temático entre actores"],
+    ["1:45 – 1:55 p.m.","Conclusiones y acuerdos estratégicos de reunión entre actores"],
+    ["1:55 – 2:00 p.m.","Clausura oficial"]
+  ],
+  uis: [
+    { slug:"hngg", sigla:"UIS-HNGG", nombre:"Hospital Nacional de Geriatría y Gerontología",
+      tema:"Estereotipos negativos hacia la vejez entre estudiantes de medicina de último año en Costa Rica: un estudio analítico transversal.",
+      docs:[{archivo:"documentos/hngg/hngg_estereotipos_vejez.pdf", img:"hngg", tipo:"Póster", titulo:"Estereotipos negativos hacia la vejez entre estudiantes de medicina de último año en Costa Rica", det:"PDF · 1 página · 9,7 MB"}]},
+    { slug:"cndtcg", sigla:"UIS-CNDTCG", nombre:"Centro Nacional de Detección Temprana de Cáncer Gastrointestinal",
+      tema:"Vía de detección y sobrevida en cáncer gástrico: cohorte retrospectiva del Centro Nacional de Detección Temprana de Cáncer Gastrointestinal (CNDTCG), Costa Rica (2024-2025).",
+      docs:[{archivo:"documentos/cndtcg/cndtcg_cancer_gastrico.pdf", img:"cndtcg", tipo:"Póster", titulo:"Vía de detección y sobrevida en cáncer gástrico (CNDTCG, 2024–2025)", det:"PDF · 1 página · 0,6 MB"}]},
+    { slug:"hcb", sigla:"UIS-HCB", nombre:"Hospital Clínica Bíblica",
+      tema:"De datos rutinarios de laboratorio a vigilancia institucional: comportamiento de agentes respiratorios detectados mediante panel molecular en el Hospital Clínica Bíblica durante 2025.",
+      docs:[ /* ← UIS-HCB: póster pendiente */ ]},
+    { slug:"hsjd", sigla:"UIS-HSJD", nombre:"Hospital San Juan de Dios",
+      tema:"Principales factores de riesgo asociados a la mortalidad a corto plazo de adultos mayores de 75 años ingresados en los Servicios de Medicina del Hospital San Juan de Dios (CCSS), enero a diciembre 2024 (Estudio FRAGIL): un análisis de regresión de Cox dependiente de tiempo.",
+      docs:[
+        {archivo:"documentos/hsjd/hsjd_estudio_fragil.pdf", img:"hsjd_fragil", tipo:"Póster", titulo:"Estudio FRAGIL: factores asociados a la mortalidad a corto plazo en adultos mayores de 75 años", det:"PDF · 1 página · 0,7 MB"},
+        {archivo:"documentos/hsjd/hsjd_autorizacion_publicacion.pdf", img:"hsjd_oficio", tipo:"Documento de respaldo", titulo:"Autorización de publicación CENDEISSS-AISSS-0508-2026", det:"PDF · 4 páginas · 0,5 MB"}
+      ]},
+    { slug:"cimca", sigla:"UIS-CIMCA", nombre:"Centro de Investigación y Manejo del Cáncer",
+      tema:"Caracterización epidemiológica de los pacientes atendidos en CIMCA del 2022 al 2026.",
+      docs:[{archivo:"documentos/cimca/cimca_caracterizacion_epidemiologica.png", img:"cimca", tipo:"Infografía", titulo:"Caracterización epidemiológica de pacientes atendidos en CIMCA, 2022–2026", det:"Imagen PNG · 2,1 MB"}]},
+    { slug:"hsvp", sigla:"UIS-HSVP", nombre:"Hospital San Vicente de Paúl",
+      tema:"Prevalencia y principales factores asociados a alteraciones en la composición corporal, variaciones en la función renal y cambios neuropsiquiátricos en pacientes con VIH en terapia antirretroviral, Hospitales San Vicente de Paúl y San Rafael de Alajuela (Estudio VITAR).",
+      docs:[{archivo:"documentos/hsvp/hsvp_estudio_vitar.pdf", img:"hsvp", tipo:"Póster", titulo:"Estudio VITAR: VIH y terapia antirretroviral", det:"PDF · 1 página · 0,7 MB"}]},
+    { slug:"hm", sigla:"UIS-HM", nombre:"Hospital México",
+      tema:"Complicaciones en el postoperatorio temprano de reparación de hernia ventral compleja en adultos: estudio exploratorio de la Unidad de Pared Abdominal del Hospital México, 2024 a 2028, y asociación con adherencia a protocolo perioperatorio tipo ERAS.",
+      docs:[{archivo:"documentos/hm/hm_hernia_ventral_eras.pdf", img:"hm", tipo:"Póster", titulo:"Complicaciones postoperatorias en hernia ventral compleja y protocolo ERAS", det:"PDF · 1 página · 1,8 MB"}]},
+    { slug:"hnn", sigla:"UIS-HNN", nombre:"Hospital Nacional de Niños",
+      tema:"Heridas por arma de fuego en niños atendidos en los Servicios de Emergencias de los hospitales de la CCSS.",
+      docs:[{archivo:"documentos/hnn/hnn_lesiones_arma_fuego.pdf", img:"hnn", tipo:"Póster", titulo:"Lesiones por arma de fuego en niños y adolescentes, 2019–2025", det:"PDF · 1 página · 0,2 MB"}]},
+    { slug:"tec", sigla:"UIS-TEC", nombre:"Instituto Tecnológico de Costa Rica",
+      tema:"Oportunidades de investigación conjunta entre la ingeniería y las ciencias de la salud. Estudio de caso: implantes porosos de hueso para aplicaciones ortopédicas.",
+      docs:[
+        {archivo:"documentos/tec/tec_evaluacion_biomecanica_implantes.pdf", img:"tec_bio", tipo:"Póster (en inglés)", titulo:"Sistema de evaluación biomecánica de implantes para prótesis osteointegradas en modelos óseos impresos en 3D", det:"PDF · 1 página · 2,3 MB"},
+        {archivo:"documentos/tec/tec_pltid_implantes_transfemorales.pdf", img:"tec_pltid", tipo:"Póster", titulo:"PLTID: diseño personalizado de implantes transfemorales osteointegrados", det:"PDF · 1 página · 4,6 MB"}
+      ]}
+  ],
+  panelistas:[
+    {quien:"Dr. Andrés Sánchez · Instituto Clodomiro Picado, UCR", tema:"De la investigación a la innovación en salud: desarrollo tecnológico y mejora continua en el Instituto Clodomiro Picado"},
+    {quien:"Dr. Daniel Bustos · BRLresearch", tema:"Inteligencia artificial en investigación en salud: utilidad, rigor y responsabilidad"}
+  ]
+};
+
+const ICO = {
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>',
+  reloj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lugar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg>',
+  ojo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  bajar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>',
+  atras:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nDocs = n => n === 0 ? "Documento pendiente" : (n === 1 ? "1 documento" : n + " documentos");
+
+function hero(compacto){
+  if(compacto) return `
+  <header class="hero" style="padding:18px 0 20px">
+    <div class="dots" aria-hidden="true" style="top:6px;height:90px"></div>
+    <div class="wrap"><a href="#" style="text-decoration:none"><span class="pill">SIMPOSIO UIS 2026</span></a>
+      <div style="margin-top:10px;font-weight:800;font-size:18px">Feria Científica · Pósteres</div></div>
+  </header>`;
+  return `
+  <header class="hero">
+    <div class="dots" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="pill">SIMPOSIO UIS 2026</span>
+      <h1>Feria Científica<br>Pósteres de las UIS</h1>
+      <p class="lema">Investigación en Salud para la Articulación Nacional: innovación, evidencia y colaboración interinstitucional</p>
+      <div class="meta">
+        <span>${ICO.cal} Viernes 4 de diciembre de 2026</span>
+        <span>${ICO.reloj} 8:30 a.m. – 2:00 p.m.</span>
+        <span>${ICO.lugar} Auditorio Hospital Clínica Bíblica, Torre Omega</span>
+      </div>
+    </div>
+  </header>`;
+}
+
+function pie(){
+  return `
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div><h4>ORGANIZA</h4><p>Ministerio de Salud de Costa Rica<br>Rectoría en Salud</p></div>
+        <div><h4>COORGANIZA</h4><p>Hospital Clínica Bíblica<br>AISSS-CENDEISSS, CCSS<br>Dirección Científico Docente, Colegio de Médicos y Cirujanos de Costa Rica</p></div>
+      </div>
+      <p class="nota">Los pósteres son responsabilidad de sus autores y de cada Unidad de Investigación en Salud.</p>
+    </div>
+  </footer>`;
+}
+
+function vistaInicio(){
+  const prog = DATOS.programa
+    ? `<a class="btn pri" href="${esc(DATOS.programa)}" target="_blank" rel="noopener">${ICO.ojo} Ver programa</a>`
+    : `<span class="est">Próximamente</span>`;
+  const agenda = (DATOS.agenda||[]).length ? `
+      <details class="agenda" open>
+        <summary>Horario de la jornada</summary>
+        <ul>${DATOS.agenda.map(a => `<li><span class="h">${esc(a[0])}</span><span>${esc(a[1])}</span></li>`).join("")}</ul>
+      </details>` : "";
+
+  const temario = DATOS.uis.map((u,i) => `
+    <li>
+      <span class="n">${i+1}</span>
+      <div>
+        <span class="chip">${esc(u.sigla)}</span>
+        <div class="t">${esc(u.tema)}</div>
+        <a class="ver" href="#/uis/${u.slug}">${u.docs.length ? "Ver póster →" : "Póster pendiente"}</a>
+      </div>
+    </li>`).join("");
+
+  const tarjetas = DATOS.uis.map(u => {
+    const d = u.docs[0];
+    const mini = d
+      ? `<div class="mini" style="background-image:url('${IMG[d.img]||""}')"><span class="badge">${esc(u.sigla)}</span></div>`
+      : `<div class="mini vacio">Documento pendiente<span class="badge">${esc(u.sigla)}</span></div>`;
+    return `
+    <a class="card uis" href="#/uis/${u.slug}">
+      ${mini}
+      <div class="cuerpo">
+        <h3>${esc(u.nombre)}</h3>
+        <div class="docs ${u.docs.length ? "" : "pend"}">${nDocs(u.docs.length)}</div>
+      </div>
+    </a>`;
+  }).join("");
+
+  const panel = DATOS.panelistas.map(p => `
+    <div class="p"><div class="quien">${esc(p.quien)}</div><div class="tema">“${esc(p.tema)}”</div></div>`).join("");
+
+  return `
+  ${hero()}
+  <nav class="rapida" aria-label="Secciones">
+    <div class="wrap">
+      <a href="#programa">Programa</a>
+      <a href="#temario">Temario de pósteres</a>
+      <a href="#unidades">Unidades de Investigación</a>
+      <a href="#panelistas">Panelistas</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="programa">
+      <div class="sec-tit"><span class="num">1</span><h2>Programa oficial</h2></div>
+      <div class="card programa">
+        <div class="ico">${ICO.doc}</div>
+        <div><h3>Programa del Simposio Nacional UIS 2026</h3><p>Agenda completa de la jornada</p></div>
+        ${prog}
+      </div>
+      ${agenda}
+    </section>
+
+    <section id="temario">
+      <div class="sec-tit"><span class="num">2</span><h2>Temario de pósteres</h2></div>
+      <div class="card"><ol class="temario">${temario}</ol></div>
+    </section>
+
+    <section id="unidades">
+      <div class="sec-tit"><span class="num">3</span><h2>Unidades de Investigación</h2></div>
+      <div class="grid">${tarjetas}</div>
+    </section>
+
+    <section id="panelistas">
+      <div class="sec-tit"><span class="num">4</span><h2>Panelistas invitados</h2></div>
+      <div class="card panel">${panel}</div>
+    </section>
+  </main>
+  ${pie()}`;
+}
+
+function vistaUIS(slug){
+  const u = DATOS.uis.find(x => x.slug === slug);
+  if(!u){ location.hash = ""; return vistaInicio(); }
+
+  const docs = u.docs.length ? u.docs.map((d,i) => `
+    <article class="card doc">
+      <a class="th" href="${esc(d.archivo)}" target="_blank" rel="noopener" style="background-image:url('${IMG[d.img]||""}')" aria-label="Abrir ${esc(d.titulo)}"></a>
+      <div>
+        <div class="tipo">${esc(d.tipo)}</div>
+        <h3>${esc(d.titulo)}</h3>
+        <div class="det">${esc(d.det)}</div>
+        <div class="btns">
+          <a class="btn pri" href="${esc(d.archivo)}" target="_blank" rel="noopener">${ICO.ojo} Ver</a>
+          <a class="btn sec" href="${esc(d.archivo)}" download>${ICO.bajar} Descargar</a>
+        </div>
+      </div>
+    </article>`).join("")
+    : `<div class="aviso">Esta unidad todavía no ha enviado su póster.<br>Estará disponible aquí en cuanto se reciba.</div>`;
+
+  const otras = DATOS.uis.filter(x => x.slug !== slug)
+    .map(x => `<a href="#/uis/${x.slug}">${esc(x.sigla)}</a>`).join("");
+
+  return `
+  ${hero(true)}
+  <main class="wrap">
+    <a class="volver" href="#">${ICO.atras} Volver al inicio</a>
+    <div class="uis-head">
+      <span class="chip">${esc(u.sigla)}</span>
+      <h2>${esc(u.nombre)}</h2>
+      <p>${esc(u.tema)}</p>
+    </div>
+    ${docs}
+    <div class="otras">Otras unidades</div>
+    <div class="otras-l">${otras}</div>
+  </main>
+  ${pie()}`;
+}
+
+function render(){
+  const h = location.hash;
+  const m = h.match(/^#\/uis\/([\w-]+)/);
+  const app = document.getElementById("app");
+  if(m){
+    app.innerHTML = vistaUIS(m[1]);
+    window.scrollTo(0,0);
+  } else {
+    app.innerHTML = vistaInicio();
+    if(h && h.length > 1){
+      const el = document.getElementById(h.slice(1));
+      if(el) el.scrollIntoView();
+    }
+  }
+}
+
+
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
