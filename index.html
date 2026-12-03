@@ -34,6 +34,22 @@
   }
   .wrap{max-width:880px;margin:0 auto;padding:0 18px}
 
+  /* ---------- Logos ---------- */
+  .logos{background:#fff;border-bottom:1px solid var(--linea)}
+  .logos .wrap{
+    display:flex;align-items:center;justify-content:center;gap:18px 44px;
+    padding-top:14px;padding-bottom:14px;flex-wrap:wrap;
+  }
+  .logos img{display:block;height:46px;width:auto}
+  .logos .l-ccss{height:50px}
+  .logos .l-cmc{height:56px}
+  @media (max-width:520px){
+    .logos .wrap{gap:10px;justify-content:center;padding-top:10px;padding-bottom:10px}
+    .logos img{height:28px}
+    .logos .l-ccss{height:32px}
+    .logos .l-cmc{height:34px}
+  }
+
   /* ---------- Encabezado ---------- */
   header.hero{
     position:relative;overflow:hidden;color:#fff;
@@ -245,7 +261,7 @@ const IMG = {
   hngg:"assets/miniaturas/hngg.jpg", cndtcg:"assets/miniaturas/cndtcg.jpg",
   hsjd_fragil:"assets/miniaturas/hsjd_fragil.jpg", hsjd_oficio:"assets/miniaturas/hsjd_oficio.jpg",
   cimca:"assets/miniaturas/cimca.jpg", hsvp:"assets/miniaturas/hsvp.jpg", hm:"assets/miniaturas/hm.jpg",
-  hnn:"assets/miniaturas/hnn.jpg", tec_pltid:"assets/miniaturas/tec_pltid.jpg", tec_bio:"assets/miniaturas/tec_bio.jpg"
+  hnn:"assets/miniaturas/hnn.jpg", hcb:"assets/miniaturas/hcb.jpg", tec_pltid:"assets/miniaturas/tec_pltid.jpg", tec_bio:"assets/miniaturas/tec_bio.jpg"
 };
 
 /* =====================================================================
@@ -279,7 +295,7 @@ const DATOS = {
       docs:[{archivo:"documentos/cndtcg/cndtcg_cancer_gastrico.pdf", img:"cndtcg", tipo:"Póster", titulo:"Vía de detección y sobrevida en cáncer gástrico (CNDTCG, 2024–2025)", det:"PDF · 1 página · 0,6 MB"}]},
     { slug:"hcb", sigla:"UIS-HCB", nombre:"Hospital Clínica Bíblica",
       tema:"De datos rutinarios de laboratorio a vigilancia institucional: comportamiento de agentes respiratorios detectados mediante panel molecular en el Hospital Clínica Bíblica durante 2025.",
-      docs:[ /* ← UIS-HCB: póster pendiente */ ]},
+      docs:[{archivo:"documentos/hcb/hcb_agentes_respiratorios_panel_molecular.pdf", img:"hcb", tipo:"Póster", titulo:"Virus respiratorios y bacterias asociadas detectados por panel molecular en el Hospital Clínica Bíblica, 2025", det:"PDF · 1 página · 1,2 MB"}]},
     { slug:"hsjd", sigla:"UIS-HSJD", nombre:"Hospital San Juan de Dios",
       tema:"Principales factores de riesgo asociados a la mortalidad a corto plazo de adultos mayores de 75 años ingresados en los Servicios de Medicina del Hospital San Juan de Dios (CCSS), enero a diciembre 2024 (Estudio FRAGIL): un análisis de regresión de Cox dependiente de tiempo.",
       docs:[
@@ -324,14 +340,26 @@ const ICO = {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nDocs = n => n === 0 ? "Documento pendiente" : (n === 1 ? "1 documento" : n + " documentos");
 
+function logos(){
+  return `
+  <div class="logos" role="banner">
+    <div class="wrap">
+      <img src="assets/logos/clinica_biblica.png" alt="Hospital Clínica Bíblica" class="l-hcb">
+      <img src="assets/logos/cmc.png" alt="Colegio de Médicos y Cirujanos de Costa Rica" class="l-cmc">
+      <img src="assets/logos/ministerio_salud.png" alt="Ministerio de Salud, Gobierno de Costa Rica" class="l-ms">
+      <img src="assets/logos/ccss.png" alt="Caja Costarricense de Seguro Social" class="l-ccss">
+    </div>
+  </div>`;
+}
+
 function hero(compacto){
-  if(compacto) return `
+  if(compacto) return logos() + `
   <header class="hero" style="padding:18px 0 20px">
     <div class="dots" aria-hidden="true" style="top:6px;height:90px"></div>
     <div class="wrap"><a href="#" style="text-decoration:none"><span class="pill">SIMPOSIO UIS 2026</span></a>
       <div style="margin-top:10px;font-weight:800;font-size:18px">Feria Científica · Pósteres</div></div>
   </header>`;
-  return `
+  return logos() + `
   <header class="hero">
     <div class="dots" aria-hidden="true"></div>
     <div class="wrap">
